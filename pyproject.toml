@@ -7,7 +7,14 @@ authors = [
     { name = "govind-geethub", email = "avin14a@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "groq>=1.7.0",
+    "pydantic>=2.14.4",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "typer>=0.29.3",
+]
 
 [project.scripts]
 resume-analyzer = "resume_analyzer:main"
@@ -15,3 +22,8 @@ resume-analyzer = "resume_analyzer:main"
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
