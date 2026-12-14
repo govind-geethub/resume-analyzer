@@ -65,6 +65,10 @@ class FormatReport(BaseModel):
     text_extractable: bool
     has_email: bool
     has_phone: bool
+    has_linkedin: bool = False
+    has_github: bool = False
+    has_tables: bool = False
+    word_count: int = 0
     sections_found: list[str] = Field(default_factory=list)
     page_count: int | None = None
     issues: list[str] = Field(default_factory=list)
@@ -79,7 +83,7 @@ class LLMJudgement(LLMModel):
 
 class CategoryScore(BaseModel):
     name: str
-    points: str
+    points: float
     max_points: float
     notes: list[str] = Field(default_factory=list)
 
