@@ -110,3 +110,14 @@ class SkillMatch(BaseModel):
     required: list[SkillItem] = Field(default_factory = list)
     preferred: list[SkillItem] = Field(default_factory = list)
 
+class KnockoutReport(BaseModel):
+    """Pass/fail checks only not added to points"""
+    experience_years: float = 0
+    failures: list[str] = Field(default_factory=list)
+    unverified: list[str] = Field(default_factory=list)
+    passed: list[str] = Field(default_factory = list)
+
+    @property
+    def eligible(self) -> bool:
+        # unverified do not disqualify, only failures 
+        return not self.failures
