@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, model_validator
+from typing import Literal
 
 class LLMModel(BaseModel):
     """
@@ -50,6 +51,8 @@ class Resume(LLMModel):
 class JobDescription(LLMModel):
     role: str | None = None
     required_skills: list[str] = Field(default_factory=list)
+    # 2d list candidate needs any one of them
+    required_skills_groups: list[list[str]] = Field(default_factory = list)
     preferred_skills: list[str] = Field(default_factory=list)
     minimum_experience_years: float | None = None
     education_requirements: list[str] = Field(default_factory=list)
@@ -95,3 +98,15 @@ class ScoreReport(BaseModel):
     knockout_failures: list[str] = Field(default_factory=list)
     suggestions: list[str] = Field(default_factory=list)
     verdict: str | None = None
+
+class SkillItem(BaseModel):
+    """The result for ONE requirement (a single skill, or any from the grp)"""
+    requirement: str
+    matched_by: str | None = None
+    evidence: Literal["demonstrated", "listed", "missing"]
+    credit: float
+
+class SkillMatch(BaseModel):
+    required: list[SkillItem] = Field(default_factory = list)
+    preferred: list[SkillItem] = Field(default_factory = list)
+
