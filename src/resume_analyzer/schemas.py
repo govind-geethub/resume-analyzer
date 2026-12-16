@@ -93,11 +93,18 @@ class CategoryScore(BaseModel):
 class ScoreReport(BaseModel):
     """Final output for one resume"""
     candidate_name: str | None = None
-    total_score: float = Field(ge = 0, le = 10)
+    total_score: float = Field(ge = 0, le = 100)
     categories: list[CategoryScore] = Field(default_factory=list)
     knockout_failures: list[str] = Field(default_factory=list)
+    knockout_unverified: list[str] = Field(default_factory = list)
+    strengths: list[str] = Field(default_factory = list)
     suggestions: list[str] = Field(default_factory=list)
     verdict: str | None = None
+
+    @property
+    def eligible(self) -> bool:
+        # failures disqualify not unverified
+        return not self.knockout_failures
 
 class SkillItem(BaseModel):
     """The result for ONE requirement (a single skill, or any from the grp)"""
