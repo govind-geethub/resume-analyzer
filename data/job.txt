@@ -1,0 +1,5 @@
+Backend Developer Intern
+We are looking for a student pursuing a B.Tech in Computer Science or a related field.
+Required: Go or Python, SQL databases, REST APIs, Git.
+Preferred: Docker, Redis, AWS.
+Responsibilities: build and maintain backend services, write clean and tested code.
