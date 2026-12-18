@@ -94,7 +94,7 @@ def check_format(resume_file: ResumeFile) -> tuple[FormatReport, CategoryScore]:
     github = "github.com" in lowered or "github.com" in all_links
 
     if not linkedin and not github:
-        findings.append(("No Linkedin or Github link found", 1))
+        findings.append(("No LinkedIn or GitHub link found", 1))
 
     # Sections
     sections = find_sections(text)
@@ -112,7 +112,7 @@ def check_format(resume_file: ResumeFile) -> tuple[FormatReport, CategoryScore]:
     elif word_count > 900:
         findings.append((f"Very long resume ({word_count} words)", 1))
     if resume_file.page_count and resume_file.page_count > 2:
-        findings.append(("{resume_file.page_count} pages: keep it to 2 or less", 2))
+        findings.append((f"{resume_file.page_count} pages: keep it to 2 or less", 2))
 
     # Layout
     if resume_file.has_tables:
